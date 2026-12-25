@@ -1,0 +1,25 @@
+# Ports alternatifs : 8080, 8082, 9000 et 9001 sont deja utilises sur ce Mac.
+# docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d minio spark-master spark-worker-1 spark-worker-2 jupyter
+services:
+  minio:
+    # quay.io/minio/minio:latest renvoie 401 : image equivalente deja presente en local
+    image: bitnamilegacy/minio:2025.5.24-debian-12-r5
+    user: root
+    entrypoint: ["minio"]
+    ports: !override
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+  spark-master:
+    ports: !override
+      - "127.0.0.1:18080:8080"
+      - "127.0.0.1:7077:7077"
+  spark-worker-1:
+    ports: !override
+      - "127.0.0.1:8081:8081"
+  spark-worker-2:
+    ports: !override
+      - "127.0.0.1:18082:8081"
+  jupyter:
+    ports: !override
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:4040:4040"
